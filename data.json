@@ -1,0 +1,8 @@
+{
+  "updated": "2026-11-27",
+  "rival": null,
+  "tests": [
+    { "date": "2026-11-25", "subject": "Biology", "mcq": [18, 20], "subj": [26.1, 30], "note": "Ch 7" },
+    { "date": "2026-11-26", "subject": "Physics", "mcq": [25, 25], "subj": [24.2, 26], "note": "" }
+  ]
+}
