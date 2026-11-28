@@ -10,10 +10,8 @@
 }
 *{box-sizing:border-box}
 html{background:var(--paper)}
-body{margin:0;color:var(--ink);font:500 1rem/1.5 var(--body);background:
-  radial-gradient(var(--ink) 0.9px,transparent 1.3px) 0 0/9px 9px, var(--paper);
-  background-blend-mode:normal}
-.sheet{max-width:1120px;margin:0 auto;padding:clamp(10px,3vw,28px);background:var(--paper);border-inline:6px solid var(--ink);min-height:100vh}
+body{margin:0;color:var(--ink);font:500 1rem/1.5 var(--body);background:transparent}
+.sheet{max-width:1120px;margin:0 auto;padding:clamp(10px,3vw,28px);background:var(--paper);border-inline:6px solid var(--ink);min-height:100vh;box-shadow:0 0 0 10px var(--paper)}
 .masthead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 28px;margin:6px 0 20px}
 .masthead h1{margin:0;font:400 clamp(2.6rem,8vw,4.6rem)/0.95 var(--display);letter-spacing:-0.01em}
 .masthead p{margin:0;max-width:34ch;color:var(--mute);font-weight:700}
@@ -89,3 +87,30 @@ footer{margin:22px 0 4px;color:var(--mute);font-weight:700}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :focus-visible{outline:4px solid var(--red);outline-offset:2px}
+/* manga panel collage behind the page */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--paper)}
+.bg i{position:absolute;border:6px solid var(--ink);overflow:hidden;background-color:var(--paper)}
+.bg i::before,.bg i::after{content:"";position:absolute;inset:0}
+.bg .a{left:-2%;top:-3%;width:36%;height:36%;transform:rotate(-1.4deg);
+  background:radial-gradient(circle at 50% 50%,var(--paper) 0 16%,transparent 17%),repeating-conic-gradient(from 0deg at 50% 50%,var(--ink) 0 .8deg,var(--paper) .8deg 6deg)}
+.bg .b{left:35%;top:-4%;width:30%;height:24%;transform:rotate(.8deg);
+  background:repeating-radial-gradient(circle at 30% 70%,var(--ink) 0 5px,var(--paper) 5px 20px)}
+.bg .c{left:64%;top:-3%;width:40%;height:40%;transform:rotate(1.2deg);background:var(--yellow)}
+.bg .c::before{background:var(--ink);clip-path:polygon(50% 0%,55% 27%,72% 5%,65% 31%,89% 19%,72% 40%,99% 39%,74% 50%,99% 61%,72% 60%,89% 81%,65% 69%,72% 95%,55% 73%,50% 100%,45% 73%,28% 95%,35% 69%,11% 81%,28% 60%,1% 61%,26% 50%,1% 39%,28% 40%,11% 19%,35% 31%,28% 5%,45% 27%);inset:4%}
+.bg .c::after{background:var(--paper);clip-path:polygon(50% 12%,54% 34%,66% 16%,60% 37%,80% 26%,64% 43%,87% 42%,66% 50%,87% 58%,64% 57%,80% 74%,60% 63%,66% 84%,54% 66%,50% 88%,46% 66%,34% 84%,40% 63%,20% 74%,36% 57%,13% 58%,34% 50%,13% 42%,36% 43%,20% 26%,40% 37%,34% 16%,46% 34%);inset:4%}
+.bg .d{left:-3%;top:32%;width:27%;height:38%;transform:rotate(1deg);
+  background:radial-gradient(var(--ink) 1.6px,transparent 2.1px) 0 0/9px 9px,var(--paper);
+  -webkit-mask-image:none}
+.bg .d::before{background:linear-gradient(100deg,var(--paper) 0 35%,transparent 80%)}
+.bg .e{left:77%;top:36%;width:27%;height:34%;transform:rotate(-1.1deg);
+  background:repeating-linear-gradient(115deg,var(--red) 0 14px,var(--ink) 14px 18px,var(--paper) 18px 44px)}
+.bg .f{left:30%;top:60%;width:40%;height:30%;transform:rotate(.6deg);
+  background:repeating-conic-gradient(from 90deg at 50% 100%,var(--ink) 0 1.2deg,var(--paper) 1.2deg 8deg)}
+.bg .g{left:-2%;top:68%;width:34%;height:36%;transform:rotate(-.9deg);
+  background:repeating-radial-gradient(circle at 70% 40%,var(--paper) 0 8px,var(--ink) 8px 12px)}
+.bg .h{left:68%;top:68%;width:36%;height:36%;transform:rotate(1.3deg);
+  background:radial-gradient(circle at 50% 50%,var(--paper) 0 14%,transparent 15%),repeating-conic-gradient(from 20deg at 50% 50%,var(--ink) 0 1.4deg,var(--yellow) 1.4deg 9deg)}
+@media (prefers-reduced-motion:no-preference){
+  .bg .c::before{animation:pulse 3.2s ease-in-out infinite alternate}
+}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
