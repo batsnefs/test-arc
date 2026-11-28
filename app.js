@@ -23,6 +23,13 @@ function stats(tests) {
   return { n: tests.length, got, max, overall: ratio(got, max), mcq: ratio(mg, mm), subj: ratio(sg, sm) };
 }
 
+const TIERS = [
+  [95, "UNSTOPPABLE!!", "s"], [90, "ON FIRE!", "a"], [85, "KEEP GOING!", "b"],
+  [80, "WARMING UP", "c"], [70, "PUSH HARDER!", "d"], [0, "COMEBACK ARC", "d"]
+];
+const tier = p => TIERS.find(t => p * 100 >= t[0]);
+const grade = p => (p >= .95 ? "S" : p >= .9 ? "A" : p >= .8 ? "B" : p >= .7 ? "C" : "D");
+
 function render(data) {
   const tests = [...data.tests].sort((a, b) => a.date.localeCompare(b.date));
   if (!tests.length) {
@@ -33,6 +40,10 @@ function render(data) {
   const pcts = tests.map(t => score(t).pct);
   const avgDaily = pcts.reduce((a, b) => a + b, 0) / pcts.length;
   const bestIdx = pcts.indexOf(Math.max(...pcts));
+
+  let streak = 0;
+  for (let i = pcts.length - 1; i >= 0 && pcts[i] >= .9; i--) streak++;
+  const T = tier(all.overall);
 
   const per = SUBJECTS.map(s => ({ name: s, ...stats(tests.filter(t => t.subject === s)) }));
   const tested = per.filter(p => p.n);
@@ -59,7 +70,8 @@ function render(data) {
     return `<article class="panel subj" ${span}><span class="cap">${esc(p.name)}</span>${tag}
       <p class="big">${pc(p.overall)}<small>%</small></p>
       ${bar("MCQ", p.mcq)}${bar("Subj", p.subj)}
-      <p class="meta">${p.n} test${p.n > 1 ? "s" : ""}, ${num(p.got)} of ${num(p.max)} marks</p></article>`;
+      <p class="meta">${p.n} test${p.n > 1 ? "s" : ""}, ${num(p.got)} of ${num(p.max)} marks</p>
+      <span class="grade g-${grade(p.overall)}" title="Grade">${grade(p.overall)}</span></article>`;
   }).join("");
 
   const rows = [...tests].reverse().map((t, i) => {
@@ -73,12 +85,14 @@ function render(data) {
     <section class="panel hero"><span class="cap">Overall</span>
       <p class="num" id="big">${pc(all.overall, 2)}<small>%</small></p>
       <p class="sub">${all.n} test${all.n > 1 ? "s" : ""}, ${num(all.got)} of ${num(all.max)} marks</p>
+      <p class="sfx t-${T[2]}">${T[1]}</p>
     </section>
     <section class="panel stats"><span class="cap">Numbers</span><dl>
       <div class="row"><dt>Average of daily tests</dt><dd>${pc(avgDaily, 2)}%</dd></div>
       <div class="row"><dt>Best test</dt><dd>${pc(pcts[bestIdx])}% ${esc(tests[bestIdx].subject)}</dd></div>
       <div class="row"><dt>All MCQs</dt><dd>${all.mcq === null ? "–" : pc(all.mcq) + "%"}</dd></div>
       <div class="row"><dt>All subjective</dt><dd>${all.subj === null ? "–" : pc(all.subj) + "%"}</dd></div>
+      <div class="row"><dt>Streak at 90%+</dt><dd>${streak} test${streak === 1 ? "" : "s"}</dd></div>
       ${rivalRow}</dl></section>
     <section class="panel trend"><span class="cap">Test by test</span>${trend(tests, pcts)}
       <div class="key"><span>Each test</span><span class="k2">Running overall</span></div></section>
