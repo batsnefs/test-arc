@@ -67,11 +67,10 @@ function render(data) {
               : weak && p.name === weak.name ? '<span class="tag weak">weakest</span>' : "";
     const bar = (label, v) => v === null ? "" :
       `<div class="bar-row"><span>${label}</span><div class="bar"><i style="width:${pc(v, 1)}%"></i></div><b>${pc(v, 0)}%</b></div>`;
-    return `<article class="panel subj" ${span}><span class="cap">${esc(p.name)}</span>${tag}
-      <p class="big">${pc(p.overall)}<small>%</small></p>
+    return `<article class="panel subj" ${span}><span class="cap">${esc(p.name)}<b class="gr g-${grade(p.overall)}" title="Grade">${grade(p.overall)}</b></span>${tag}
+      <p class="big">${p.overall >= .9995 ? "100" : pc(p.overall)}<small>%</small></p>
       ${bar("MCQ", p.mcq)}${bar("Subj", p.subj)}
-      <p class="meta">${p.n} test${p.n > 1 ? "s" : ""}, ${num(p.got)} of ${num(p.max)} marks</p>
-      <span class="grade g-${grade(p.overall)}" title="Grade">${grade(p.overall)}</span></article>`;
+      <p class="meta">${p.n} test${p.n > 1 ? "s" : ""}, ${num(p.got)} of ${num(p.max)} marks</p></article>`;
   }).join("");
 
   const rows = [...tests].reverse().map((t, i) => {
