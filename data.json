@@ -7,6 +7,7 @@
     { "date": "2026-11-27", "subject": "Chemistry", "mcq": [21, 23], "subj": [15.31, 27], "note": "Ch 22, 24" },
     { "date": "2026-11-28", "subject": "Math", "mcq": [25, 26], "subj": [22, 24], "note": "Unit 8, 11, 12" },
     { "date": "2026-11-29", "subject": "English", "mcq": [20, 20], "note": "Subjective pending" },
-    { "date": "2026-12-01", "subject": "Quran", "mcq": [18, 18], "subj": [8.6, 22], "note": "Ch 6, 8, 11" }
+    { "date": "2026-12-01", "subject": "Quran", "mcq": [18, 18], "subj": [8.6, 22], "note": "Ch 6, 8, 11" },
+    { "date": "2026-12-02", "subject": "Pak Studies", "mcq": [16, 18], "note": "Ch 1, subjective pending" }
   ]
 }
