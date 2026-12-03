@@ -126,7 +126,8 @@ function render(data) {
       <tbody>${rows}</tbody></table></div></section>`;
 
   foot.textContent = data.updated ? "Last updated " + fmtDate(data.updated) + " " + new Date(data.updated).getFullYear() : "";
-  countUp(document.getElementById("big"), all.overall * 100);
+  // Wait for the loading screen's cut, then count the score up.
+  (window.__loaderDone || Promise.resolve()).then(() => countUp(document.getElementById("big"), all.overall * 100));
 }
 
 function trend(tests, pcts) {

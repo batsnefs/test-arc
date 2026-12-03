@@ -10,8 +10,67 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="loader.css">
 </head>
 <body>
+<script>
+(function () {
+  var body = document.body, els = [];
+  function cleanup() {
+    els.forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
+    body.classList.remove("ld-lock");
+  }
+  try {
+    var tilesA = ["im1", "im3", "im5", "im4", "im2"], tilesB = ["im2", "im4", "im5", "im3", "im1"];
+    var row = function (dir, list) {
+      var s = "";
+      for (var k = 0; k < 2; k++) for (var i = 0; i < list.length; i++) s += '<i class="' + list[i] + '"></i>';
+      return '<div class="ld-row ' + dir + '"><div class="ld-track">' + s + '</div></div>';
+    };
+    var inner = row("up", tilesA) +
+      '<div class="ld-mid"><span class="ld-tag">TEST ARC</span>' +
+      '<p class="ld-text">LOADING<b>.</b><b>.</b><b>.</b></p><div class="ld-bar"><i></i></div></div>' +
+      row("down", tilesB);
+    var halves = ["a", "b"].map(function (c) {
+      var d = document.createElement("div");
+      d.className = "ld " + c;
+      d.setAttribute("aria-hidden", "true");
+      d.innerHTML = inner;
+      return d;
+    });
+    var slash = document.createElement("div");
+    slash.className = "ld-slash";
+    slash.setAttribute("aria-hidden", "true");
+    els = halves.concat(slash);
+    els.forEach(function (e) { body.appendChild(e); });
+    body.classList.add("ld-lock");
+
+    var MIN = 1300, MAX = 3500, t0 = Date.now(), finished = false, release;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.__loaderDone = new Promise(function (r) { release = r; });
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      if (reduce) { cleanup(); release(); return; }
+      slash.classList.add("go");
+      setTimeout(function () {
+        halves.forEach(function (h) { h.classList.add("cut"); });
+        body.classList.remove("ld-lock");
+        release();
+      }, 130);
+      setTimeout(cleanup, 950);
+    }
+    function whenReady() { setTimeout(finish, Math.max(0, MIN - (Date.now() - t0))); }
+
+    if (document.readyState === "complete") whenReady();
+    else window.addEventListener("load", whenReady);
+    setTimeout(finish, MAX);
+  } catch (err) {
+    cleanup();
+  }
+})();
+</script>
 <div class="bg" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i><i class="g"></i><i class="h"></i></div>
 <div class="rail l" aria-hidden="true"><i class="im1"></i><i class="im3"></i><i class="im5"></i></div>
 <div class="rail r" aria-hidden="true"><i class="im4"></i><i class="im2"></i></div>
