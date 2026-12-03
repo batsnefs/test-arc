@@ -1,0 +1,13 @@
+/* Masthead: portrait on the left; label, title and description stacked on the right,
+   so there is no empty gap above the title. On phones the description drops under both. */
+.masthead{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"m t" "m p";
+  column-gap:clamp(14px,3vw,28px);row-gap:6px;align-items:center;margin:10px 0 22px}
+.masthead .mascot{grid-area:m;align-self:center}
+.mtitle{grid-area:t;align-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.masthead p{grid-area:p;align-self:start;max-width:46ch}
+.kick{display:inline-block;background:var(--ink);color:var(--yellow);transform:rotate(-1.5deg);
+  font:400 clamp(.7rem,1.7vw,.9rem)/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:5px 12px}
+@media (max-width:620px){
+  .masthead{grid-template-areas:"m t" "p p";row-gap:14px}
+  .masthead p{align-self:auto;max-width:none}
+}
