@@ -21,7 +21,7 @@
     body.classList.remove("ld-lock");
   }
   try {
-    var tilesA = ["im1", "im3", "im5", "im4", "im2"], tilesB = ["im2", "im4", "im5", "im3", "im1"];
+    var tilesA = ["im1", "im3", "im5", "im6", "im4", "im2"], tilesB = ["im6", "im2", "im4", "im1", "im3", "im5"];
     var row = function (dir, list) {
       var s = "";
       for (var k = 0; k < 2; k++) for (var i = 0; i < list.length; i++) s += '<i class="' + list[i] + '"></i>';
@@ -72,14 +72,15 @@
 })();
 </script>
 <div class="bg" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i><i class="g"></i><i class="h"></i></div>
-<div class="rail l" aria-hidden="true"><i class="im1"></i><i class="im3"></i><i class="im5"></i></div>
-<div class="rail r" aria-hidden="true"><i class="im4"></i><i class="im2"></i></div>
+<!-- side banners scroll forever: each track holds its images twice so the loop is seamless -->
+<div class="rail l" aria-hidden="true"><div class="rtrack"><i class="im1"></i><i class="im3"></i><i class="im5"></i><i class="im1"></i><i class="im3"></i><i class="im5"></i></div></div>
+<div class="rail r" aria-hidden="true"><div class="rtrack"><i class="im4"></i><i class="im2"></i><i class="im6"></i><i class="im4"></i><i class="im2"></i><i class="im6"></i></div></div>
 <main class="sheet">
   <header class="masthead">
     <h1>Test Arc</h1>
     <p>Daily MCQ and subjective tests from 25 Nov. The best overall percentage wins the prize.</p>
   </header>
-  <section class="strip" aria-hidden="true"><i class="im1"></i><i class="im3"></i><i class="im5"></i><i class="im4"></i><i class="im2"></i></section>
+  <section class="strip" aria-hidden="true"><i class="im1"></i><i class="im3"></i><i class="im5"></i><i class="im6"></i><i class="im4"></i><i class="im2"></i></section>
   <div id="app" class="grid" aria-live="polite">
     <p class="loading">Loading marks…</p>
   </div>

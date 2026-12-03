@@ -136,25 +136,30 @@ footer{margin:22px 0 4px;color:var(--mute);font-weight:700}
 .im3{background:url(image3.webp) 42% 14%/cover no-repeat var(--paper)}
 .im4{background:url(image4.webp) 42% 22%/cover no-repeat var(--paper)}
 .im5{background:url(image5.webp) 50% 12%/cover no-repeat var(--paper)}
+.im6{background:url(image.jpg) 50% 45%/cover no-repeat var(--paper)}
 .rail i,.strip i{position:relative;display:block;overflow:hidden;border:5px solid var(--ink);filter:grayscale(1) contrast(1.3) brightness(1.02)}
 .rail i::before,.strip i::before{content:"";position:absolute;inset:0;
   background:radial-gradient(var(--ink) 1px,transparent 1.7px) 0 0/6px 6px;mix-blend-mode:multiply;opacity:.26}
 .rail i::after,.strip i::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
 
-.rail{display:none;position:fixed;top:0;bottom:0;z-index:-1;flex-direction:column;gap:14px;padding:14px;width:calc((100vw - 1140px)/2)}
+/* side rails: images scroll forever (left rail up, right rail down).
+   Each track holds its images twice, and margins (not gaps) keep the -50% loop exact. */
+.rail{display:none;position:fixed;top:0;bottom:0;z-index:-1;overflow:hidden;padding:0 14px;width:calc((100vw - 1140px)/2)}
 .rail.l{left:0}.rail.r{right:0}
-.rail i{flex:1;min-height:0}
-.rail.l i:nth-child(odd){transform:rotate(-.8deg)}.rail.l i:nth-child(even){transform:rotate(.7deg)}
-.rail.r i:nth-child(odd){transform:rotate(.8deg)}.rail.r i:nth-child(even){transform:rotate(-.7deg)}
-@media (min-width:1500px){.rail{display:flex}.strip{display:none!important}}
+.rtrack{display:flex;flex-direction:column;width:100%}
+.rail i{flex:0 0 auto;height:max(34vh,220px);margin-bottom:14px}
+.rail.l .rtrack{animation:railUp 40s linear infinite}
+.rail.r .rtrack{animation:railDown 40s linear infinite}
+@keyframes railUp{to{transform:translateY(-50%)}}
+@keyframes railDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media (min-width:1500px){.rail{display:block}.strip{display:none!important}}
 
 .strip{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;height:clamp(150px,20vw,210px);margin:0 0 18px}
-.strip i:nth-child(1){grid-column:span 3}.strip i:nth-child(2){grid-column:span 2}
-.strip i:nth-child(3){grid-column:span 3}.strip i:nth-child(4){grid-column:span 2}.strip i:nth-child(5){grid-column:span 2}
+.strip i:nth-child(n){grid-column:span 2}
 .strip i:nth-child(odd){transform:rotate(-.5deg)}.strip i:nth-child(even){transform:rotate(.5deg)}
 @media (max-width:620px){
-  .strip{grid-template-columns:repeat(6,1fr);grid-template-rows:150px 96px 150px;height:auto;gap:8px}
+  .strip{grid-template-columns:repeat(6,1fr);grid-template-rows:140px 96px 140px;height:auto;gap:8px}
   .strip i:nth-child(1){grid-column:span 4}.strip i:nth-child(2){grid-column:span 2}
-  .strip i:nth-child(3){grid-column:1/-1}
-  .strip i:nth-child(4){grid-column:span 3}.strip i:nth-child(5){grid-column:span 3}
+  .strip i:nth-child(3){grid-column:span 2}.strip i:nth-child(4){grid-column:span 4}
+  .strip i:nth-child(5){grid-column:span 3}.strip i:nth-child(6){grid-column:span 3}
 }
