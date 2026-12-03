@@ -1,12 +1,13 @@
 (function () {
-  // Put the real song names here (same order as bgm1.mp3 ... bgm6.mp3).
+  // Song info shown in the side text (same order as bgm1.mp3 ... bgm6.mp3).
+  var ARTIST = "Toby Fox \u00b7 UNDERTALE OST";
   var TRACKS = [
-    { src: "bgm1.mp3", title: "Track 1" },
-    { src: "bgm2.mp3", title: "Track 2" },
-    { src: "bgm3.mp3", title: "Track 3" },
-    { src: "bgm4.mp3", title: "Track 4" },
-    { src: "bgm5.mp3", title: "Track 5" },
-    { src: "bgm6.mp3", title: "Track 6" }
+    { src: "bgm1.mp3", title: "Spider Dance", artist: ARTIST },
+    { src: "bgm2.mp3", title: "Death by Glamour", artist: ARTIST },
+    { src: "bgm3.mp3", title: "Metal Crusher", artist: ARTIST },
+    { src: "bgm4.mp3", title: "Megalovania", artist: ARTIST },
+    { src: "bgm5.mp3", title: "Bonetrousle", artist: ARTIST },
+    { src: "bgm6.mp3", title: "Fallen Down", artist: ARTIST }
   ];
   var VOL = 0.35, KEY = "testarc-bgm", NOTE_MS = 5000;
 
@@ -26,7 +27,7 @@
   var note = document.createElement("div");
   note.className = "bgm-note";
   note.setAttribute("role", "status");
-  note.innerHTML = '<span class="k">NOW PLAYING</span><span class="t"></span>';
+  note.innerHTML = '<span class="k">NOW PLAYING</span><span class="box"><b class="t"></b><span class="a"></span></span>';
   document.body.appendChild(note);
   document.body.appendChild(btn);
 
@@ -43,8 +44,9 @@
 
   // side text: slides in from the right edge with the song name, then slides away
   var noteTimer;
-  function showNote(title) {
-    note.querySelector(".t").textContent = title;
+  function showNote(track) {
+    note.querySelector(".t").textContent = track.title;
+    note.querySelector(".a").textContent = track.artist;
     note.classList.add("show");
     clearTimeout(noteTimer);
     noteTimer = setTimeout(hideNote, NOTE_MS);
@@ -110,7 +112,7 @@
 
   // show the song name once the song really starts
   audio.addEventListener("playing", function () {
-    if (announce && current >= 0) { announce = false; showNote(TRACKS[current].title); }
+    if (announce && current >= 0) { announce = false; showNote(TRACKS[current]); }
   });
   // song finished: pick the next random one
   audio.addEventListener("ended", function () {
@@ -128,7 +130,7 @@
     else { remember(false); stop(); }
   });
   // hovering or focusing the button shows the song name again
-  function peek() { if (!audio.paused && current >= 0) showNote(TRACKS[current].title); }
+  function peek() { if (!audio.paused && current >= 0) showNote(TRACKS[current]); }
   btn.addEventListener("mouseenter", peek);
   btn.addEventListener("focus", peek);
 
