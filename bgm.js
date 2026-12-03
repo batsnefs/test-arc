@@ -1,7 +1,16 @@
 (function () {
-  var SRC = "bgm.mp3", VOL = 0.35, KEY = "testarc-bgm";
-  var audio = new Audio(SRC);
-  audio.loop = true;
+  // Put the real song names here (same order as bgm1.mp3 ... bgm6.mp3).
+  var TRACKS = [
+    { src: "bgm1.mp3", title: "Track 1" },
+    { src: "bgm2.mp3", title: "Track 2" },
+    { src: "bgm3.mp3", title: "Track 3" },
+    { src: "bgm4.mp3", title: "Track 4" },
+    { src: "bgm5.mp3", title: "Track 5" },
+    { src: "bgm6.mp3", title: "Track 6" }
+  ];
+  var VOL = 0.35, KEY = "testarc-bgm", NOTE_MS = 5000;
+
+  var audio = new Audio();
   audio.preload = "auto";
   audio.volume = 0;
 
@@ -14,6 +23,11 @@
   btn.type = "button";
   btn.className = "bgm";
   btn.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">BGM</span><span class="st">OFF</span>';
+  var note = document.createElement("div");
+  note.className = "bgm-note";
+  note.setAttribute("role", "status");
+  note.innerHTML = '<span class="k">NOW PLAYING</span><span class="t"></span>';
+  document.body.appendChild(note);
   document.body.appendChild(btn);
 
   function paint() {
@@ -27,6 +41,50 @@
   audio.addEventListener("pause", paint);
   paint();
 
+  // side text: slides in from the right edge with the song name, then slides away
+  var noteTimer;
+  function showNote(title) {
+    note.querySelector(".t").textContent = title;
+    note.classList.add("show");
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(hideNote, NOTE_MS);
+  }
+  function hideNote() { clearTimeout(noteTimer); note.classList.remove("show"); }
+
+  // random order: every song plays once (shuffled) before any song repeats
+  var current = -1, bag = [], failed = {}, intent = false, announce = false;
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i];
+      a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function refill() {
+    var all = [];
+    for (var i = 0; i < TRACKS.length; i++) if (!failed[i]) all.push(i);
+    bag = shuffle(all);
+    if (bag.length > 1 && bag[0] === current) { var t = bag[0]; bag[0] = bag[bag.length - 1]; bag[bag.length - 1] = t; }
+  }
+  function nextIndex() {
+    while (true) {
+      if (!bag.length) { refill(); if (!bag.length) return -1; }
+      var i = bag.shift();
+      if (!failed[i]) return i;
+    }
+  }
+  function giveUp() {
+    intent = false;
+    [btn, note].forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
+  }
+  function load(i) { current = i; announce = true; audio.src = TRACKS[i].src; }
+  function loadNext() {
+    var i = nextIndex();
+    if (i < 0) { giveUp(); return false; }
+    load(i);
+    return true;
+  }
+
   var fadeTimer;
   function fadeTo(v, ms, done) {
     clearInterval(fadeTimer);
@@ -39,6 +97,8 @@
   }
 
   function start() {
+    intent = true;
+    if (current < 0 && !loadNext()) return;
     var p = audio.play();
     if (p && p.then) {
       p.then(function () { fadeTo(VOL, 1200); }).catch(function () { /* blocked until the visitor interacts */ });
@@ -46,15 +106,31 @@
       fadeTo(VOL, 1200);
     }
   }
-  function stop() { fadeTo(0, 300, function () { audio.pause(); }); }
+  function stop() { intent = false; hideNote(); fadeTo(0, 300, function () { audio.pause(); }); }
 
-  // no music file yet (or it failed to load): remove the button so there is no dead control
-  audio.addEventListener("error", function () { if (btn.parentNode) btn.parentNode.removeChild(btn); });
+  // show the song name once the song really starts
+  audio.addEventListener("playing", function () {
+    if (announce && current >= 0) { announce = false; showNote(TRACKS[current].title); }
+  });
+  // song finished: pick the next random one
+  audio.addEventListener("ended", function () {
+    if (loadNext() && intent) audio.play().catch(function () {});
+  });
+  // missing or broken file: skip it (if none work, the button removes itself)
+  audio.addEventListener("error", function () {
+    if (current < 0) return;
+    failed[current] = true;
+    if (loadNext() && intent) audio.play().catch(function () {});
+  });
 
   btn.addEventListener("click", function () {
     if (audio.paused) { remember(true); start(); }
     else { remember(false); stop(); }
   });
+  // hovering or focusing the button shows the song name again
+  function peek() { if (!audio.paused && current >= 0) showNote(TRACKS[current].title); }
+  btn.addEventListener("mouseenter", peek);
+  btn.addEventListener("focus", peek);
 
   // browsers block sound until the visitor interacts, so start on the first click, tap or key press
   var EVENTS = ["pointerdown", "keydown", "touchstart"];
