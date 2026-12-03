@@ -6,7 +6,7 @@
     { src: "bgm2.mp3", title: "Death by Glamour", artist: ARTIST },
     { src: "bgm3.mp3", title: "Metal Crusher", artist: ARTIST },
     { src: "bgm4.mp3", title: "Megalovania", artist: ARTIST },
-    { src: "bgm5.mp3", title: "Bonetrousle", artist: ARTIST },
+    { src: "bgm5.mp3", alt: "bgm%205.mp3", title: "Bonetrousle", artist: ARTIST },
     { src: "bgm6.mp3", title: "Fallen Down", artist: ARTIST }
   ];
   var KEY = "testarc-bgm", VKEY = "testarc-bgm-vol", NOTE_MS = 5000;
@@ -154,6 +154,13 @@
   // missing or broken file: skip it (if none work, the button removes itself)
   audio.addEventListener("error", function () {
     if (current < 0) return;
+    var t = TRACKS[current];
+    if (t.alt && !t.triedAlt) { // e.g. the file is really called "bgm 5.mp3": try that name once
+      t.triedAlt = true;
+      audio.src = t.alt;
+      if (intent) audio.play().catch(function () {});
+      return;
+    }
     failed[current] = true;
     if (loadNext() && intent) audio.play().catch(function () {});
   });
