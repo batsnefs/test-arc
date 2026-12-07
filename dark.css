@@ -1,0 +1,70 @@
+/* Dark mode. The whole site is built on --ink / --paper, so dark mode swaps those two and then
+   fixes the few places where text sits on yellow (which must stay black) or where art needs dimming.
+   Switch: the MODE button (bottom right), or just type "dark" / "light" anywhere on the page. */
+
+html[data-theme="dark"]{
+  --ink:#ececec;
+  --paper:#0f0f12;
+  --mute:#a9a9b4;
+  --red:#ff3b52;
+  color-scheme:dark;
+}
+
+/* manga collage behind the page: same panels, just dimmed so they do not glare */
+html[data-theme="dark"] .bg{filter:brightness(.38) saturate(.9)}
+html[data-theme="dark"] .rail i,
+html[data-theme="dark"] .strip i{filter:grayscale(1) contrast(1.2) brightness(.72)}
+
+/* hero panel stays yellow, so its art and text stay black-on-yellow */
+html[data-theme="dark"] .hero::before{
+  background:repeating-conic-gradient(from 0deg at 50% 50%,#000 0 .7deg,transparent .7deg 5deg)}
+html[data-theme="dark"] .hero .num{color:#000;text-shadow:5px 5px 0 #fff}
+html[data-theme="dark"] .sfx.t-s{background:#000;color:var(--yellow)}
+
+/* anything yellow keeps black text */
+html[data-theme="dark"] .tag{color:#000}
+html[data-theme="dark"] .tag.weak{color:#000}
+html[data-theme="dark"] .cap .gr{color:#000}
+html[data-theme="dark"] .cap .gr.g-B,
+html[data-theme="dark"] .cap .gr.g-C{color:var(--ink)}
+html[data-theme="dark"] .kick,
+html[data-theme="dark"] .bgm-note .k{background:var(--yellow);color:#000}
+
+/* trend graph lines are drawn in black by app.js, so recolour them here */
+html[data-theme="dark"] .trend svg polyline:nth-of-type(2){stroke:var(--ink)}
+html[data-theme="dark"] .trend svg circle{fill:var(--paper);stroke:var(--ink)}
+
+/* music button and the secret sound menu */
+html[data-theme="dark"] .bgm.on{color:#000}
+html[data-theme="dark"] .bgm.on .eq i{background:#000}
+html[data-theme="dark"] .bgm.on .st{background:#000;color:var(--yellow)}
+html[data-theme="dark"] .snd .ctl button.pp,
+html[data-theme="dark"] .snd .lp.on,
+html[data-theme="dark"] .snd .song.on{color:#000}
+
+/* loading screen is a yellow screen, keep it exactly as designed in both modes */
+html[data-theme="dark"] .ld{--ink:#000;--paper:#fff}
+
+/* ---- the MODE button (sits just above the BGM button) ---- */
+.theme{position:fixed;right:max(16px,env(safe-area-inset-right));
+  bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);z-index:500;
+  display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;
+  font:400 .95rem/1 var(--display);color:var(--ink);background:var(--paper);
+  border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(1.5deg);
+  transition:transform .12s ease,box-shadow .12s ease}
+.theme:hover{transform:rotate(1.5deg) translate(-1px,-1px);box-shadow:7px 7px 0 var(--ink)}
+.theme:active{transform:rotate(1.5deg) translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.theme .st{background:var(--ink);color:var(--paper);padding:3px 6px}
+/* sun in light mode, crescent moon in dark mode */
+.theme .ico{display:block;width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:var(--yellow)}
+html[data-theme="dark"] .theme .ico{border-color:var(--ink);
+  background:radial-gradient(circle at 72% 30%,var(--paper) 0 46%,var(--ink) 48%)}
+
+/* the "now playing" note moves up so it does not cover the MODE button */
+.bgm-note{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 124px)}
+
+/* soft fade between modes */
+@media (prefers-reduced-motion:no-preference){
+  html.theming *,html.theming *::before,html.theming *::after{
+    transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease!important}
+}
