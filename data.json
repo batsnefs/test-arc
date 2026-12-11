@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "rival": null,
   "tests": [
     { "date": "2026-11-25", "subject": "Biology", "mcq": [18, 20], "subj": [26.1, 30], "note": "Ch 7" },
@@ -12,6 +12,8 @@
     { "date": "2026-12-03", "subject": "Biology", "mcq": [18, 20], "subj": [7.58, 30], "note": "Test 2, Ch 8" },
     { "date": "2026-12-04", "subject": "Physics", "mcq": [25, 27], "subj": [15.02, 30], "note": "Test 2, Unit 16, 17" },
     { "date": "2026-12-05", "subject": "Math", "mcq": [26, 26], "subj": [20.4, 24], "note": "Test 2, Unit 8, 9, 11, 12" },
-    { "date": "2026-12-07", "subject": "Urdu", "mcq": [15, 20], "subj": [12.47, 22], "note": "Unit Test W2" }
+    { "date": "2026-12-07", "subject": "Urdu", "mcq": [15, 20], "subj": [12.47, 22], "note": "Unit Test W2" },
+    { "date": "2026-12-08", "subject": "English", "mcq": [19, 20], "subj": [21.26, 35], "note": "Test 2" },
+    { "date": "2026-12-09", "subject": "Chemistry", "mcq": null, "subj": [14.64, 25], "note": "Test 2, Ch 20, 25" }
   ]
 }
