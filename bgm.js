@@ -10,7 +10,7 @@
     { src: "bgm6.mp3", title: "Fallen Down", artist: ARTIST },
     { src: "bgm7.mp3", title: "Finale", artist: ARTIST }
   ];
-  var KEY = "testarc-bgm", VKEY = "testarc-bgm-vol", NOTE_MS = 5000;
+  var KEY = "testarc-bgm", VKEY = "testarc-bgm-vol", BGKEY = "testarc-bgm-bg", NOTE_MS = 5000;
   var vol = 0.35;
 
   var audio = new Audio();
@@ -21,6 +21,9 @@
   var wantOn = true;
   try { wantOn = localStorage.getItem(KEY) !== "off"; } catch (e) {}
   try { var sv = parseFloat(localStorage.getItem(VKEY)); if (sv >= 0 && sv <= 1) vol = sv; } catch (e) {}
+  // optional: keep playing when the visitor switches tabs or minimises the window (off by default)
+  var bgPlay = false;
+  try { bgPlay = localStorage.getItem(BGKEY) === "on"; } catch (e) {}
   function remember(on) { wantOn = on; try { localStorage.setItem(KEY, on ? "on" : "off"); } catch (e) {} }
 
   var btn = document.createElement("button");
@@ -47,6 +50,7 @@
     '<button type="button" data-a="toggle" class="pp">PLAY</button><button type="button" data-a="next">NEXT</button></div>' +
     '<div class="ctl2"><button type="button" data-a="loop" class="lp" title="Repeat the current song">LOOP: OFF</button>' +
     '<label class="vl">VOL<input class="vo" type="range" min="0" max="100" value="35" aria-label="Volume"></label></div>' +
+    '<div class="ctl2"><button type="button" data-a="bg" class="lp bgp" title="Keep the music playing when you switch tabs or minimise">PLAY IN BACKGROUND: OFF</button></div>' +
     '<div class="songs">' + TRACKS.map(function (t, i) {
       return '<button type="button" class="song" data-i="' + i + '"><b>' + (i + 1) + '</b><span>' + t.title + '</span></button>';
     }).join("") + '</div>';
@@ -188,6 +192,8 @@
     q(".pp").textContent = audio.paused ? "PLAY" : "PAUSE";
     q(".lp").textContent = "LOOP: " + (loopOne ? "ON" : "OFF");
     q(".lp").classList.toggle("on", loopOne);
+    q(".bgp").textContent = "PLAY IN BACKGROUND: " + (bgPlay ? "ON" : "OFF");
+    q(".bgp").classList.toggle("on", bgPlay);
     var songs = snd.querySelectorAll(".song");
     for (var i = 0; i < songs.length; i++) {
       songs[i].classList.toggle("on", i === current);
@@ -224,6 +230,9 @@
     } else if (a === "loop") {
       loopOne = !loopOne;
       audio.loop = loopOne;
+    } else if (a === "bg") {
+      bgPlay = !bgPlay;
+      try { localStorage.setItem(BGKEY, bgPlay ? "on" : "off"); } catch (e) {}
     }
     paintMenu();
   }
@@ -272,9 +281,10 @@
   if (wantOn) start(); // works if the browser already allows autoplay for this site
   paint();
 
-  // pause while the tab is hidden, resume when the visitor comes back
+  // pause while the tab is hidden, resume when the visitor comes back (unless background play is on)
   var resume = false;
   document.addEventListener("visibilitychange", function () {
+    if (bgPlay) return; // background play is on: leave the music running
     if (document.hidden) { resume = !audio.paused; if (resume) audio.pause(); }
     else if (resume && wantOn) { resume = false; audio.play().catch(function () {}); }
   });
