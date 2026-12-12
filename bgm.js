@@ -11,6 +11,7 @@
     { src: "bgm7.mp3", title: "Finale", artist: ARTIST }
   ];
   var KEY = "testarc-bgm", VKEY = "testarc-bgm-vol", BGKEY = "testarc-bgm-bg", NOTE_MS = 5000;
+  var HOLD_MS = 700; // how long the BGM button must be held to open the sound menu (phones)
   var vol = 0.35;
 
   var audio = new Audio();
@@ -30,12 +31,17 @@
   btn.type = "button";
   btn.className = "bgm";
   btn.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">BGM</span><span class="st">OFF</span>';
+  // stop the phone's long-press behaviour (text selection, callout, context menu) on the button
+  btn.style.webkitUserSelect = "none";
+  btn.style.userSelect = "none";
+  btn.style.webkitTouchCallout = "none";
+  btn.style.touchAction = "manipulation";
   var note = document.createElement("div");
   note.className = "bgm-note";
   note.setAttribute("role", "status");
   note.innerHTML = '<span class="k">NOW PLAYING</span><span class="box"><b class="t"></b><span class="a"></span></span>';
 
-  // secret sound menu (opens with the key code below)
+  // secret sound menu (opens with the key code below, or by holding the BGM button)
   var snd = document.createElement("div");
   snd.className = "snd";
   snd.hidden = true;
@@ -163,7 +169,10 @@
     if (loadNext() && intent) audio.play().catch(function () {});
   });
 
+  // a normal tap toggles the music; a long press (see below) opens the sound menu instead
+  var held = false;
   btn.addEventListener("click", function () {
+    if (held) { held = false; return; } // this click is the end of a long press, so ignore it
     if (audio.paused) { remember(true); start(); }
     else { remember(false); stop(); }
   });
@@ -256,6 +265,31 @@
   });
   function openMenu() { snd.hidden = false; paintMenu(); }
   function closeMenu() { snd.hidden = true; }
+
+  // ---- long press on the BGM button opens (or closes) the sound menu: works on phones ----
+  var holdTimer = null, hx = 0, hy = 0;
+  function cancelHold() { clearTimeout(holdTimer); holdTimer = null; }
+  btn.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    held = false;
+    hx = e.clientX; hy = e.clientY;
+    cancelHold();
+    holdTimer = setTimeout(function () {
+      holdTimer = null;
+      held = true; // the click that follows the release must not toggle the music
+      try { if (navigator.vibrate) navigator.vibrate(40); } catch (err) {}
+      if (snd.hidden) openMenu(); else closeMenu();
+    }, HOLD_MS);
+  });
+  btn.addEventListener("pointermove", function (e) {
+    // moving the finger away cancels the hold
+    if (holdTimer && (Math.abs(e.clientX - hx) > 12 || Math.abs(e.clientY - hy) > 12)) cancelHold();
+  });
+  btn.addEventListener("pointerup", cancelHold);
+  btn.addEventListener("pointercancel", cancelHold);
+  btn.addEventListener("pointerleave", cancelHold);
+  // block the browser's own long-press menu on the button
+  btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
   // the secret code: Up Up Right Right Left Left Down Down
   var CODE = ["ArrowUp", "ArrowUp", "ArrowRight", "ArrowRight", "ArrowLeft", "ArrowLeft", "ArrowDown", "ArrowDown"], seq = [];
