@@ -1,0 +1,7 @@
+/* Strip under the title: the images scroll forever (right to left), like the side rails on wide screens.
+   The track holds three identical sets, and each tile uses a right margin (not a gap),
+   so the -1/3 loop is exact and never shows an empty space, even on wide strips. */
+.strip{display:block;height:clamp(150px,20vw,210px);margin:0 0 18px;padding:5px 0;overflow:hidden}
+.strack{display:flex;height:100%;width:max-content;animation:stripLeft 36s linear infinite;will-change:transform}
+.strip i{flex:0 0 auto;height:100%;aspect-ratio:3/4;margin:0 10px 0 0;grid-column:auto}
+@keyframes stripLeft{to{transform:translateX(-33.3333%)}}
