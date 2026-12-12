@@ -1,7 +1,23 @@
-/* Strip under the title: the images scroll forever (right to left), like the side rails on wide screens.
-   The track holds three identical sets, and each tile uses a right margin (not a gap),
-   so the -1/3 loop is exact and never shows an empty space, even on wide strips. */
-.strip{display:block;height:clamp(150px,20vw,210px);margin:0 0 18px;padding:5px 0;overflow:hidden}
+/* Side rails on EVERY screen size.
+   The scrolling image rails now sit on both sides of the page at all widths and scale with the screen:
+   - --rmin  = the slimmest a rail may get (26px on phones, up to 64px on tablets and small laptops)
+   - --rw    = the real rail width: it grows to fill the free space beside the sheet on big screens
+   - the sheet (the white page) shrinks just enough to leave room for both rails
+   The strip under the title is hidden, because the rails now do its job.
+   To bring the strip back, delete the ".strip{display:none!important}" line below. */
+:root{
+  --rmin:clamp(26px,6.5vw,64px);
+  --halo:clamp(4px,1vw,10px);
+  --rw:max(var(--rmin),calc((100vw - 1140px)/2));
+}
+.rail{display:block;width:var(--rw);padding:0 clamp(3px,calc(var(--rw) * .08),14px)}
+.rail i{border-width:clamp(2px,calc(var(--rw) * .028),5px)}
+.rail i::after{box-shadow:inset 0 0 clamp(8px,calc(var(--rw) * .22),40px) rgba(0,0,0,.5)}
+.sheet{max-width:min(1120px,calc(100vw - 2 * var(--rmin) - 2 * var(--halo)));box-shadow:0 0 0 var(--halo) var(--paper)}
+.strip{display:none!important}
+
+/* Strip marquee (only used if the strip is brought back) */
+.strip{height:clamp(150px,20vw,210px);margin:0 0 18px;padding:5px 0;overflow:hidden}
 .strack{display:flex;height:100%;width:max-content;animation:stripLeft 36s linear infinite;will-change:transform}
 .strip i{flex:0 0 auto;height:100%;aspect-ratio:3/4;margin:0 10px 0 0;grid-column:auto}
 @keyframes stripLeft{to{transform:translateX(-33.3333%)}}
