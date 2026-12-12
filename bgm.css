@@ -59,3 +59,68 @@
 .snd .song b{flex:0 0 auto;background:var(--ink);color:var(--paper);padding:2px 5px;font:400 .72rem/1 var(--display)}
 .snd .song.on{background:var(--yellow)}
 .snd .song:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---- snazzy animations ---- */
+
+/* floating music note rising from the BGM button while the music plays */
+.bgm.on::after{content:"\266A";position:absolute;right:14px;top:-6px;font:400 1.1rem/1 var(--display);color:var(--ink);
+  pointer-events:none;animation:bgmNote 1.9s ease-out infinite}
+@keyframes bgmNote{
+  0%{transform:translate(0,0) rotate(0) scale(.6);opacity:0}
+  15%{opacity:1}
+  100%{transform:translate(-14px,-38px) rotate(-18deg) scale(1.1);opacity:0}}
+/* the button itself bounces gently to the beat */
+.bgm.on{animation:bgmBeat 1.4s ease-in-out infinite}
+@keyframes bgmBeat{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(1deg) scale(1.05)}}
+.bgm.on:hover,.bgm.on:active{animation:none}
+
+/* now-playing banner: title pops in, NOW PLAYING tag flashes once */
+.bgm-note.show .k{animation:noteFlash .6s steps(2,jump-none) 1 .25s}
+.bgm-note.show .t{animation:notePop .5s cubic-bezier(.2,1.5,.4,1) .2s backwards}
+@keyframes noteFlash{50%{background:var(--yellow);color:var(--ink)}}
+@keyframes notePop{from{transform:translateX(18px) scale(.9);opacity:0}}
+
+/* menu buttons: lift on hover, press on click (press rules come last so they win) */
+.snd .ctl button,.snd .lp,.snd .song,.snd .x{transition:transform .12s ease,box-shadow .12s ease,background .15s ease,color .15s ease}
+.snd .ctl button:hover,.snd .lp:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.snd .song:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.snd .x:hover{transform:rotate(90deg)}
+.snd .ctl button:active,.snd .lp:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.snd .song:active:not(:disabled){transform:translate(2px,2px);box-shadow:none}
+
+/* menu contents pop in one after another when the menu opens */
+.snd .ctl button,.snd .song{animation:sndPop .38s cubic-bezier(.2,1.5,.4,1) backwards}
+.snd .ctl button:nth-child(1){animation-delay:.06s}
+.snd .ctl button:nth-child(2){animation-delay:.10s}
+.snd .ctl button:nth-child(3){animation-delay:.14s}
+.snd .ctl button:nth-child(4){animation-delay:.18s}
+.snd .song:nth-child(1){animation-delay:.22s}
+.snd .song:nth-child(2){animation-delay:.26s}
+.snd .song:nth-child(3){animation-delay:.30s}
+.snd .song:nth-child(4){animation-delay:.34s}
+.snd .song:nth-child(5){animation-delay:.38s}
+.snd .song:nth-child(6){animation-delay:.42s}
+.snd .song:nth-child(7){animation-delay:.46s}
+@keyframes sndPop{from{transform:translateY(14px) scale(.85);opacity:0}}
+
+/* the song that is playing: shine sweeps across it and its number badge bounces */
+.snd .song{position:relative;overflow:hidden}
+.snd .song.on::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:translateX(-120%) skewX(-20deg);animation:songShine 2.2s ease-in-out infinite}
+@keyframes songShine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+.snd .song.on b{animation:songBadge .9s ease-in-out infinite alternate}
+@keyframes songBadge{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-2px) rotate(4deg)}}
+
+/* active toggles (loop, background play) pulse softly */
+.snd .lp.on{animation:lpPulse 1.6s ease-in-out infinite}
+@keyframes lpPulse{50%{box-shadow:3px 3px 0 var(--ink),0 0 0 4px rgba(255,214,0,.55)}}
+
+/* current song title in the menu flashes in when the song changes */
+.snd .nt{display:inline-block;animation:ntIn .35s ease-out}
+@keyframes ntIn{from{transform:translateX(-8px);opacity:.2}}
+
+@media (prefers-reduced-motion:reduce){
+  .bgm.on,.bgm.on::after,.bgm.on .eq i,.snd,.snd .ctl button,.snd .song,.snd .song.on::after,.snd .song.on b,.snd .lp.on,.snd .nt,
+  .bgm-note.show .k,.bgm-note.show .t{animation:none!important}
+}
