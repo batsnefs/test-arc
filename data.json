@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "rival": null,
   "tests": [
     { "date": "2026-11-25", "subject": "Biology", "mcq": [18, 20], "subj": [26.1, 30], "note": "Ch 7" },
@@ -15,6 +15,11 @@
     { "date": "2026-12-07", "subject": "Urdu", "mcq": [15, 20], "subj": [12.47, 22], "note": "Unit Test W2" },
     { "date": "2026-12-08", "subject": "English", "mcq": [19, 20], "subj": [21.26, 35], "note": "Test 2" },
     { "date": "2026-12-09", "subject": "Chemistry", "mcq": [20, 25], "subj": [14.64, 25], "note": "Test 2, Ch 20, 25" },
-    { "date": "2026-12-10", "subject": "Pak Studies", "mcq": [19, 20], "subj": [8.21, 20], "note": "Test 2, Unit 5" }
+    { "date": "2026-12-10", "subject": "Pak Studies", "mcq": [19, 20], "subj": [8.21, 20], "note": "Test 2, Unit 5" },
+    { "date": "2026-12-11", "subject": "Quran", "mcq": [17, 20], "subj": [7, 30], "note": "Test 2, Ch 12, 13" },
+    { "date": "2026-12-12", "subject": "Chemistry", "mcq": [0, 22], "subj": [0, 28], "note": "Test 3, Ch 18, 21 (absent)" },
+    { "date": "2026-12-14", "subject": "Math", "mcq": [22, 26], "note": "Test 3, Unit 8-12 (subj 10/14 so far, part 3 awaited)" },
+    { "date": "2026-12-15", "subject": "Physics", "mcq": [22, 24], "subj": [21.65, 30], "note": "Test 3, Unit 18, 19" },
+    { "date": "2026-12-16", "subject": "Biology", "mcq": [18, 20], "subj": [25.51, 30], "note": "Test 3, Ch 5" }
   ]
 }
