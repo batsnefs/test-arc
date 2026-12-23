@@ -54,6 +54,8 @@ body:has(#arc-intro) .rtrack{animation-play-state:paused}
   animation:arc-pan 3s linear infinite alternate;will-change:transform}
 #arc-intro .south .frames{animation-direction:alternate-reverse}
 #arc-intro .frames i{flex:1;transform:skewX(-9deg)}
+#arc-intro .frames{filter:blur(clamp(14px,2.4vw,36px));height:150%;margin-top:0;align-self:center}
+#arc-intro .reel{background:#777}
 @keyframes arc-pan{to{transform:translate3d(-20%,0,0)}}
 @media(max-aspect-ratio:1/1){
   #arc-intro .reel{height:min(24vh,43vw)}
