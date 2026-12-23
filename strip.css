@@ -21,3 +21,99 @@
 .strack{display:flex;height:100%;width:max-content;animation:stripLeft 36s linear infinite;will-change:transform}
 .strip i{flex:0 0 auto;height:100%;aspect-ratio:3/4;margin:0 10px 0 0;grid-column:auto}
 @keyframes stripLeft{to{transform:translateX(-33.3333%)}}
+
+
+/* Size the headline to the actual manga panel, including the percent sign. */
+.hero{container-type:inline-size;min-height:0;justify-content:center;padding-top:46px}
+.hero .num{font-size:min(22cqw,9.5rem);line-height:1;white-space:nowrap}
+.hero .sfx{position:relative;inset:auto;order:-1;align-self:flex-end;
+  font-size:min(6.5cqw,2.5rem);margin:0 4px 6cqw;max-width:96%;text-align:center}
+.hero .sub{margin-top:14px}
+.grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+.snd{max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:1100px){
+  .subj{grid-column:span 6!important}
+  .sheet{padding-top:76px}
+  body .theme,body .bgm{position:absolute;top:14px;bottom:auto;right:auto;min-height:44px;
+    font-size:clamp(.68rem,1.75vw,.88rem);padding:6px 9px;gap:6px;border-width:3px}
+  body .theme{right:calc(50% + 7px)}
+  body .bgm{left:calc(50% + 7px)}
+  .bgm-note{bottom:max(18px,env(safe-area-inset-bottom))}
+}
+@media(max-width:1000px){
+  .hero,.stats{grid-column:1/-1!important}
+  .hero{align-items:center}
+  .hero .sfx{align-self:center;margin-bottom:min(6cqw,40px)}
+  .hero .sub{align-self:center;text-align:center}
+  .panel{border-width:3px}
+  .cap{top:-3px;left:-3px}
+  .stats dd{flex-shrink:0}
+  .masthead h1{font-size:7.6vw}
+  .kick{font-size:clamp(.68rem,1.8vw,.9rem)}
+  .trend .axis{font-size:17px}
+}
+@media(max-width:700px){
+  :root{--rmin:clamp(12px,4vw,26px);--halo:3px}
+  .sheet{padding-inline:clamp(9px,2.7vw,17px)}
+  .grid{gap:18px 12px}
+  .panel{padding-inline:clamp(10px,3vw,18px);padding-bottom:14px}
+  .masthead{margin:6px 0 17px;column-gap:3vw}
+  .masthead .mascot{width:22vw}
+  .mtitle{gap:9px;align-self:center}
+  .masthead h1{font-size:11.2vw;white-space:nowrap}
+  .kick{font-size:2.6vw;padding:5px 8px;white-space:nowrap}
+  .masthead p,.stats,.meta{font-size:.92rem;line-height:1.45}
+  .hero .sfx{padding:6px 9px;border-width:3px;box-shadow:4px 4px var(--ink)}
+  .hero .num{text-shadow:3px 3px var(--paper)}
+  .hero .sub{font-size:clamp(.78rem,3.4vw,1rem);padding:3px 6px}
+  .subj .big{font-size:2rem}
+  .bar-row{grid-template-columns:3rem 1fr 2.8rem;gap:6px;font-size:.88rem}
+  .tag{font-size:.8rem;right:5px;padding:1px 5px;top:-9px}
+  .trend .key{font-size:.8rem;gap:4px 12px}
+  .trend .key span:before{width:16px;margin-right:4px}
+  .trend svg{width:100%;margin-top:5px}
+  .trend .axis{font-size:23px}
+  .trend .axis:nth-of-type(even){display:none}
+  .ld-text{font-size:min(8vw,12vh);padding:8px 12px}
+  .ld-mid{gap:9px}
+}
+@media(max-width:599px){
+  .subj{grid-column:1/-1!important}
+  .subj .big{font-size:2.25rem}
+  .theme .lbl{display:none}
+  body .theme{right:calc(50% + 11px)}
+  .stats .row{gap:6px}
+  .stats dd{max-width:50%}
+}
+@media(max-width:1000px){
+  /* Keep each result together without sideways scrolling. */
+  .log .scroll{max-height:min(68dvh,640px);overscroll-behavior:contain}
+  .log table,.log tbody{display:block;width:100%;min-width:0}
+  .log thead{white-space:nowrap;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .log tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+    grid-template-areas:"id date pct" "subject subject subject" "mcq subj total";
+    padding:10px 0 14px;border-bottom:2px dashed var(--ink);align-items:center}
+  .log td,.log td.n{padding:0;border:0;text-align:left;white-space:normal;font-size:.9rem}
+  .log td:first-child{grid-area:id}
+  .log td:first-child:before{content:"#"}
+  .log td:nth-child(2){grid-area:date;text-align:center}
+  .log td:nth-child(3){grid-area:subject;font-weight:900;font-size:1rem}
+  .log .note{display:block;font-size:.83rem}
+  .log td:nth-child(4){grid-area:mcq}
+  .log td:nth-child(5){grid-area:subj}
+  .log td:nth-child(6){grid-area:total}
+  .log td.pct{grid-area:pct;text-align:right;font-weight:900;font-size:1rem}
+  .log td:nth-child(n+4):not(.pct):before{display:block;font-size:.76rem;color:var(--mute);font-weight:700}
+  .log td:nth-child(4):before{content:"MCQ"}
+  .log td:nth-child(5):before{content:"Subjective"}
+  .log td:nth-child(6):before{content:"Total"}
+}
+@media(max-height:450px){
+  .ld-row{height:17vh}
+  .ld-mid{gap:6px}
+  .ld-text{font-size:9vh;padding:5px 12px}
+}
+@media(hover:none){.panel:hover{transform:none}}
+
+@media(min-width:621px) and (max-width:700px){.masthead h1{font-size:10vw}}
+@media(max-width:1000px){.log .scroll{overscroll-behavior:auto}}
