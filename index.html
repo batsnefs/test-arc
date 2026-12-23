@@ -38,13 +38,13 @@
 
 #arc-intro .door{position:absolute;inset:0;display:grid;place-items:center;background:#ffda00;will-change:transform}
 #arc-intro .door:before{content:"";position:absolute;inset:0;background:linear-gradient(165deg,transparent,#ffda00 42% 58%,transparent),radial-gradient(#1116 1px,transparent 1.5px) 0 0/6px 6px}
-#arc-intro .upper{clip-path:inset(0 0 calc(50% - .5px) 0)}
-#arc-intro .lower{clip-path:inset(50% 0 0 0);--travel:51%}
+#arc-intro .left-door{clip-path:inset(0 calc(50% - .5px) 0 0)}
+#arc-intro .right-door{clip-path:inset(0 0 0 50%);--travel:51%}
 #arc-intro.leaving{pointer-events:none}
 #arc-intro.leaving .door{animation:arc-away .58s cubic-bezier(.64,0,.24,1) forwards}
 @keyframes arc-run{to{transform:translate3d(82%,0,0)}}
 @keyframes arc-arrive{from{transform:translate3d(-35%,0,0);opacity:0}}
-@keyframes arc-away{to{transform:translate3d(0,var(--travel,-51%),0)}}
+@keyframes arc-away{to{transform:translate3d(var(--travel,-51%),0,0)}}
 /* Don't run a second full-screen reveal while the cover moves. */
 html.fx-wait .sheet :is(.panel,.masthead){opacity:1}
 html.fx-go .sheet :is(.panel,.masthead,.kick,.row){animation:none}
@@ -89,13 +89,12 @@ window.__loaderDone = new Promise(resolve => {
     resolve();
     return;
   }
-  const title = cover.querySelector('.title-card');
-  for (const [side,strip] of [['upper','.north'],['lower','.south']]) {
+  const artwork = [...cover.children];
+  for (const side of ['left-door','right-door']) {
     const door = document.createElement('div');
     door.className = 'door ' + side;
-    const card = side === 'upper' ? title.cloneNode(true) : title;
-    if (side === 'upper') card.setAttribute('aria-hidden','true');
-    door.append(cover.querySelector(strip),card);
+    if (side === 'left-door') door.setAttribute('aria-hidden','true');
+    for (const part of artwork) door.append(side === 'left-door' ? part.cloneNode(true) : part);
     cover.append(door);
   }
   const start = performance.now();
