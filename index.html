@@ -7,100 +7,237 @@
 <meta name="description" content="Daily exam prep test scores, tracked toward the best overall percentage.">
 <script>try{if(localStorage.getItem("testarc-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFD400'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%23000' stroke-width='6'/%3E%3Cpath d='M18 44 L30 20 L38 34 L46 16' fill='none' stroke='%23000' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="loader.css">
 <link rel="stylesheet" href="bgm.css">
-<link rel="stylesheet" href="mascot.css">
-<link rel="stylesheet" href="masthead.css">
-<link rel="stylesheet" href="dark.css">
 <link rel="stylesheet" href="fx.css">
-<link rel="stylesheet" href="strip.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#111114;--paper:white;--yellow:#ffda16;--red:#f33d32;--mute:#595961;--display:"Arial Black",Impact,sans-serif;--body:Arial,sans-serif;--bg:#f4f3ee;--fg:#111114;--card:white;--line:#dcdcd6;--accent:#db3126;scroll-behavior:smooth}
+[data-theme=dark]{--bg:#141416;--fg:#faf9f3;--card:#222226;--line:#414146;--mute:#bdbdc6;--accent:#ff7566}
+body,h1,h2,p,dl,dd{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px var(--body)}
+.wrap{width:min(1160px,92%);margin:auto}
+header{background:var(--ink);color:white}
+header .wrap,nav,#controls,.issue,.logo,.key,.key span{display:flex;align-items:center}
+header .wrap{height:76px;gap:6%}
+a{color:inherit;text-decoration:none}
+.logo,#intro strong{font:italic 1000 28px var(--display);letter-spacing:-2px;white-space:nowrap}
+.logo i{background:var(--yellow);width:30px;height:37px;clip-path:polygon(50% 0,100% 0,58% 40%,94% 40%,7% 100%,35% 55%,0 55%);margin-right:9px}
+em{color:var(--yellow);margin-left:.12em}
+nav{gap:30px;font:bold 14px Arial}
+nav a:hover{color:var(--yellow)}
+#controls{margin-left:auto;gap:10px}
+#controls button{position:static;display:flex;gap:7px;align-items:center;cursor:pointer;background:#242428;color:white;border:1px solid #49494f;border-radius:6px;font:bold 12px Arial;height:38px;padding:0 13px;transform:none;box-shadow:none}
+#controls button:hover{border-color:var(--yellow)}
+#controls .st{color:var(--yellow);background:none;padding:0}
+#controls i{background:var(--yellow)}
+.theme .ico:before{content:'◐';font-size:20px}
+.theme .lbl{display:none}
+.issue{gap:16px;margin:28px 0 18px}
+.issue,h1,.hero .cap,dt,.meta,#intro span,th{font:700 12px 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px}
+h1{background:var(--fg);color:var(--bg);padding:6px 10px;transform:skew(-9deg)}
+.issue i{height:1px;background:var(--line);flex:1}
+footer,dt,.meta,.note{color:var(--mute)}
+.grid,#app,#subjects{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.panel{background:var(--card);border:2px solid var(--fg);border-radius:10px;padding:26px;min-width:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:36px 4%;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 6px var(--ink)}
+.hero:before,.hero:after{content:'';position:absolute;inset:0 0 0 41%;z-index:-1}
+.hero:before{background:radial-gradient(#1115 1.4px,transparent 1.6px) 0 0/6px 6px;mask-image:linear-gradient(100deg,transparent,#000 27%)}
+.hero:after{left:48%;background:linear-gradient(111deg,var(--ink) 0 17%,transparent 17.2%),url(image1.webp) center 43%/cover;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%);filter:contrast(1.25)}
+.hero .cap{font-size:15px;letter-spacing:2px}
+.num{font:1000 clamp(70px,10vw,139px)/1.13 var(--display);letter-spacing:-.09em;margin-left:-.04em}
+small{font-size:.51em;letter-spacing:-.05em;margin-left:.09em}
+.sub{font-weight:700}
+.sfx{display:inline-block;background:var(--ink);color:white;font:italic 1000 19px var(--display);padding:6px 16px;margin-top:22px;transform:rotate(-3deg);box-shadow:4px 4px var(--red)}
+.stats{padding:22px 0}
+.stats .cap{display:none}
+dl{display:flex;flex-wrap:wrap;row-gap:16px}
+.row{flex:1 0 16%;padding:2px 2%;border-left:1px solid var(--line)}
+.row:first-child{border:0}
+dt{letter-spacing:.4px}
+dd{font:1000 clamp(17px,1.8vw,26px) var(--display);letter-spacing:-1px;margin-top:5px;white-space:nowrap}
+.trend,.log{position:relative}
+.trend .cap,.log .cap,h2{font:italic 1000 26px var(--display);letter-spacing:-1px;text-transform:uppercase}
+.trend .cap:before,h2:before,.log .cap:before{content:'';display:inline-block;background:var(--yellow);width:9px;height:22px;transform:skew(-16deg);margin-right:12px;box-shadow:3px 0 var(--fg)}
+.key{position:absolute;right:28px;top:36px;gap:20px;font:bold 13px Arial}
+.key span:before{content:'';width:22px;border-top:3px solid;margin-right:8px}
+.key .k2:before{border-top:3px dashed var(--accent)}
+.trend svg{display:block;width:100%;margin-top:22px}
+.gridline{stroke:var(--line);stroke-dasharray:3 3}
+.axis{fill:var(--mute);font:12px monospace}
+polyline,circle{stroke:var(--fg);stroke-width:3}
+polyline:first-of-type{stroke:var(--accent);stroke-width:2.5}
+circle{fill:var(--yellow);r:5px}
+circle:hover{fill:var(--accent);r:8px}
+#subjects{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+h2{grid-column:1/-1;margin-top:12px}
+.subj{grid-column:auto!important;padding:20px;position:relative}
+.subj .cap{font:bold 19px Arial}
+.gr{float:right;background:var(--fg);color:var(--bg);padding:3px 8px;border-radius:4px;font:italic 1000 16px var(--display)}
+.big{font:1000 42px var(--display);letter-spacing:-3px;margin:15px 0}
+.tag{position:absolute;top:62px;right:16px;background:var(--yellow);color:black;font:bold 11px Arial;text-transform:uppercase;padding:4px;transform:rotate(-6deg)}
+.weak{background:#ffbdb5}
+.bar-row{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;font:13px Arial;margin:8px 0;gap:6px}
+.bar-row b{text-align:right}
+.bar{background:var(--line);height:7px}
+.bar i{display:block;height:100%;background:var(--fg)}
+.bar-row+.bar-row i{background:var(--accent)}
+.meta{letter-spacing:0;margin-top:18px;font-size:11px}
+.log{margin-bottom:50px}
+select{float:right;background:var(--card);color:inherit;font:bold 14px Arial;border:1px solid;padding:7px;border-radius:5px}
+.scroll{overflow:auto;margin-top:22px}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:14px 10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{background:var(--fg);color:var(--bg)}
+.n{text-align:right}
+.note{font-size:13px;margin-left:6px}
+.pct{font-weight:900}
+tr:hover td{background:var(--bg)}
+section{scroll-margin-top:20px}
+html.fx-wait .panel{opacity:1}
+html.fx-go #app .panel{animation:none}
+#intro{position:fixed;inset:0;background:#101013;color:white;z-index:2000;display:grid;place-content:center;text-align:center;transition:clip-path .34s ease-in;clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%)}
+#intro strong{font-size:clamp(46px,11vw,140px);letter-spacing:-.08em;animation:strike .4s cubic-bezier(.18,.95,.3,1.2)}
+#intro span{letter-spacing:4px;margin-top:20px}
+#intro strong:after{content:'';display:block;height:9px;background:repeating-linear-gradient(110deg,var(--yellow) 0 24px,transparent 24px 29px);animation:charge .65s ease-out;transform-origin:left}
+#intro.exit{clip-path:polygon(130% 0,130% 0,100% 100%,100% 100%);pointer-events:none}
+@keyframes strike{from{transform:translateX(-50%) skew(-20deg);opacity:0}}
+@keyframes charge{from{transform:scaleX(0)}}
+@media(max-width:950px){
+#subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row{flex-basis:30%;padding-left:4%}
+nav{gap:15px}
+header .wrap{gap:3%}
+.note{display:block;margin:4px 0}
+}
+@media(max-width:740px){
+header .wrap{flex-wrap:wrap;height:auto;padding:13px 0;row-gap:14px}
+nav{order:3;width:100%;justify-content:space-around;border-top:1px solid #444;padding-top:12px}
+.logo{font-size:22px}
+.logo i{width:19px;height:25px;margin-right:5px}
+#controls button{padding:0 8px;height:34px;font-size:11px}
+#controls{gap:5px}
+.issue{margin:18px 0 12px;gap:6px;font-size:10px;letter-spacing:0}
+.issue span{display:none}
+#app{gap:18px}
+.panel{padding:16px}
+.hero{padding:24px 16px;box-shadow:3px 4px black}
+.hero:after{left:51%;background-position:42% 43%}
+.hero .cap{font-size:11px}
+.num{font-size:13vw;margin:6px 0}
+.sub{font-size:13px;max-width:42%;line-height:1.45}
+.sfx{font-size:clamp(10px,2.9vw,15px);padding:5px 8px;margin-top:12px}
+.stats{padding:14px 0}
+.row{flex-basis:45%}
+dt{font-size:10px}
+.trend .cap,.log .cap,h2{font-size:20px}
+.key{position:static;font-size:11px;margin-top:15px}
+.trend{display:flex;flex-direction:column}
+.trend svg{order:3;min-width:530px;margin:16px 0 0}
+.trend{overflow:auto}
+#subjects{gap:10px}
+.subj{padding:12px}
+.subj .cap{font-size:15px}
+.gr{font-size:12px;padding:2px 4px}
+.big{font-size:30px;letter-spacing:-2px}
+.tag{position:static;float:left;clear:both;margin:6px 100% 5px 0}
+.big{clear:both}
+.bar-row{font-size:11px;gap:3px;grid-template-columns:29px 1fr 31px}
+.meta{font-size:10px;line-height:1.4}
+table{font-size:13px}
+select{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+#controls .bgm{position:relative;animation:none;inset:auto}
+.num{letter-spacing:-.065em}
+@media(max-width:740px){
+.trend svg{min-width:0;height:185px}
+.axis{font-size:16px}
+.trend .axis:nth-of-type(even){display:none}
+.tag{float:none;display:table;margin:8px 0}
+.subj:has(.tag) .big{margin-top:6px}
+.row:last-child:nth-child(odd){display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.row:last-child:nth-child(odd) dd{margin:0}
+}
+@media(max-width:360px){#controls .bgm .eq{display:none}.logo{font-size:19px}#controls button{gap:4px;padding:0 6px}}
+@media(max-width:740px){.subj{display:flex;flex-direction:column}.subj .cap{order:0}.subj .tag{order:5;margin:8px 0 0;align-self:flex-start}.subj:has(.tag) .big{margin-top:15px}.bar-row{margin:4px 0}}
+
+</style>
 </head>
 <body>
+<div id="intro" role="status"><strong>TEST <em>ARC</em></strong><span>Loading scores</span></div>
 <script>
-(function () {
-  var body = document.body, els = [];
-  function cleanup() {
-    els.forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
-    body.classList.remove("ld-lock");
-  }
-  try {
-    var tilesA = ["im1", "im3", "im5", "im6", "im4", "im2"], tilesB = ["im6", "im2", "im4", "im1", "im3", "im5"];
-    var row = function (dir, list) {
-      var s = "";
-      for (var k = 0; k < 2; k++) for (var i = 0; i < list.length; i++) s += '<i class="' + list[i] + '"></i>';
-      return '<div class="ld-row ' + dir + '"><div class="ld-track">' + s + '</div></div>';
-    };
-    var inner = row("up", tilesA) +
-      '<div class="ld-mid"><span class="ld-tag">TEST ARC</span>' +
-      '<p class="ld-text">LOADING<b>.</b><b>.</b><b>.</b></p><div class="ld-bar"><i></i></div></div>' +
-      row("down", tilesB);
-    var halves = ["a", "b"].map(function (c) {
-      var d = document.createElement("div");
-      d.className = "ld " + c;
-      d.setAttribute("aria-hidden", "true");
-      d.innerHTML = inner;
-      return d;
-    });
-    var slash = document.createElement("div");
-    slash.className = "ld-slash";
-    slash.setAttribute("aria-hidden", "true");
-    els = halves.concat(slash);
-    els.forEach(function (e) { body.appendChild(e); });
-    body.classList.add("ld-lock");
-
-    var MIN = 1300, MAX = 3500, t0 = Date.now(), finished = false, release;
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.__loaderDone = new Promise(function (r) { release = r; });
-
-    function finish() {
-      if (finished) return;
-      finished = true;
-      if (reduce) { cleanup(); release(); return; }
-      slash.classList.add("go");
-      setTimeout(function () {
-        halves.forEach(function (h) { h.classList.add("cut"); });
-        body.classList.remove("ld-lock");
-        release();
-      }, 130);
-      setTimeout(cleanup, 950);
-    }
-    function whenReady() { setTimeout(finish, Math.max(0, MIN - (Date.now() - t0))); }
-
-    if (document.readyState === "complete") whenReady();
-    else window.addEventListener("load", whenReady);
-    setTimeout(finish, MAX);
-  } catch (err) {
-    cleanup();
-  }
-})();
+window.__loaderDone = new Promise(resolve=>{
+ const intro=document.querySelector('#intro'), start=performance.now();
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const watch=new MutationObserver(()=>{
+   if(!document.querySelector('#app > .loading') && document.querySelector('#app')?.children.length) finish();
+ });
+ const timeout=setTimeout(finish,2600);
+ function finish(){
+   watch.disconnect(); clearTimeout(timeout);
+   setTimeout(()=>{
+     resolve(); intro.classList.add('exit');
+     setTimeout(()=>intro.remove(),reduced?0:360);
+   },reduced?0:680-(performance.now()-start));
+ }
+ watch.observe(document.body,{childList:true,subtree:true});
+});
 </script>
-<div class="bg" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i><i class="g"></i><i class="h"></i></div>
-<!-- side banners scroll forever: each track holds its images twice so the loop is seamless -->
-<div class="rail l" aria-hidden="true"><div class="rtrack"><i class="im1"></i><i class="im3"></i><i class="im5"></i><i class="im1"></i><i class="im3"></i><i class="im5"></i></div></div>
-<div class="rail r" aria-hidden="true"><div class="rtrack"><i class="im4"></i><i class="im2"></i><i class="im6"></i><i class="im4"></i><i class="im2"></i><i class="im6"></i></div></div>
-<main class="sheet">
-  <header class="masthead">
-    <i class="mascot" aria-hidden="true"></i>
-    <div class="mtitle">
-      <span class="kick">Phase 1 &middot; Nov &ndash; Dec</span>
-      <h1>Test Arc</h1>
-    </div>
-    <p>Daily MCQ and subjective tests from 25 Nov. The best overall percentage wins the prize.</p>
-  </header>
-  <!-- strip scrolls forever (3 identical sets in one track = seamless loop) -->
-  <section class="strip" aria-hidden="true"><div class="strack"><i class="im1"></i><i class="im3"></i><i class="im5"></i><i class="im6"></i><i class="im4"></i><i class="im2"></i><i class="im1"></i><i class="im3"></i><i class="im5"></i><i class="im6"></i><i class="im4"></i><i class="im2"></i><i class="im1"></i><i class="im3"></i><i class="im5"></i><i class="im6"></i><i class="im4"></i><i class="im2"></i></div></section>
-  <div id="app" class="grid" aria-live="polite">
-    <p class="loading">Loading marks…</p>
-  </div>
-  <footer id="foot"></footer>
+<header><div class="wrap">
+<a class="logo" href="#top"><i></i>TEST <em>ARC</em></a>
+<nav><a href="#trend">Trend</a><a href="#subjects">Subjects</a><a href="#log">Test log</a></nav>
+<div id="controls"></div>
+</div></header>
+<main class="wrap">
+<div class="issue"><h1>Phase 01</h1><span>Nov – Dec 2026</span><i></i><footer id="foot"></footer></div>
+<div id="app" aria-live="polite"><p class="loading">Loading marks…</p></div>
 </main>
-<script src="app.js"></script>
+<script src="app.js" defer></script>
 <script src="bgm.js" defer></script>
 <script src="theme.js" defer></script>
 <script src="fx.js" defer></script>
-</body>
-</html>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const controls=document.querySelector('#controls');
+ for(const button of document.querySelectorAll('.theme,.bgm')) controls.append(button);
+});
+const dashboard=document.querySelector('#app');
+const observer=new MutationObserver(()=>{
+ if(!dashboard.querySelector('.hero'))return;
+ observer.disconnect();
+ const trend=dashboard.querySelector('.trend'), log=dashboard.querySelector('.log');
+ const chart=trend.querySelector('svg');
+ const fit=()=>{
+   const mobile=innerWidth<=740;
+   chart.setAttribute('preserveAspectRatio',mobile?'none':'xMidYMid meet');
+   chart.querySelectorAll('text,circle').forEach(el=>{
+     const x=el.getAttribute('x')||el.getAttribute('cx');
+     const scale=mobile?Math.min(2.1,640/chart.clientWidth):1;
+     el.setAttribute('transform','translate('+x+' 0) scale('+scale+' 1) translate(-'+x+' 0)');
+   });
+ };
+ fit();addEventListener('resize',fit);
+ trend.id='trend';log.id='log';
+ trend.querySelector('.cap').textContent='Performance';
+ log.querySelector('.cap').textContent='Test log';
+ const subjects=document.createElement('section');
+ subjects.id='subjects';
+ subjects.innerHTML='<h2>Subjects</h2>';
+ trend.after(subjects);
+ subjects.append(...dashboard.querySelectorAll('.subj'));
+ const filter=document.createElement('select');
+ filter.setAttribute('aria-label','Filter test log by subject');
+ filter.add(new Option('All subjects',''));
+ SUBJECTS.forEach(name=>filter.add(new Option(name,name)));
+ filter.onchange=()=>{
+   for(const row of log.querySelectorAll('tbody tr')) row.hidden=!!filter.value && row.cells[2].firstChild.textContent.trim()!==filter.value;
+ };
+ log.querySelector('.cap').after(filter);
+ dashboard.querySelector('.hero .cap').textContent='Overall score';
+ dashboard.querySelector('.stats dt').textContent='Test average';
+ dashboard.querySelector('.stats dt').title='Each completed test counts equally';
+});
+observer.observe(dashboard,{childList:true});
+</script>
+</body></html>
