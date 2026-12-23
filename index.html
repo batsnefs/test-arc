@@ -45,10 +45,29 @@ html.fx-wait .sheet :is(.panel,.masthead){opacity:1}
 html.fx-go .sheet :is(.panel,.masthead,.kick,.row){animation:none}
 body:has(#arc-intro) .rtrack{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#arc-intro{display:none}}
+#arc-intro .reel{position:absolute;left:-15%;width:130%;height:min(26vh,24vw);
+  display:flex;gap:6px;overflow:hidden;background:#111;border-block:6px solid #111;
+  transform:rotate(-5deg);box-shadow:0 3px white,0 7px #111}
+#arc-intro .north{bottom:calc(50% + min(15vw,19vh,170px) + 42px)}
+#arc-intro .south{top:calc(50% + min(15vw,19vh,170px) + 42px)}
+#arc-intro .frames{display:flex;gap:6px;flex:none;width:125%;height:100%;
+  animation:arc-pan 3s linear infinite alternate;will-change:transform}
+#arc-intro .south .frames{animation-direction:alternate-reverse}
+#arc-intro .frames i{flex:1;transform:skewX(-9deg)}
+@keyframes arc-pan{to{transform:translate3d(-20%,0,0)}}
+@media(max-aspect-ratio:1/1){
+  #arc-intro .reel{height:min(24vh,43vw)}
+  #arc-intro .frames{width:185%}
+  #arc-intro .north{bottom:calc(50% + 19vw + 24px)}
+  #arc-intro .south{top:calc(50% + 19vw + 24px)}
+  @keyframes arc-pan{to{transform:translate3d(-45%,0,0)}}
+}
 </style>
 </head>
 <body>
 <div id="arc-intro" role="status">
+  <div class="reel north" aria-hidden="true"><div class="frames"><i class="im1"></i><i class="im3"></i><i class="im5"></i><i class="im4"></i><i class="im2"></i><i class="im6"></i></div></div>
+  <div class="reel south" aria-hidden="true"><div class="frames"><i class="im4"></i><i class="im6"></i><i class="im2"></i><i class="im1"></i><i class="im3"></i><i class="im5"></i></div></div>
   <div class="title-card">
     <span class="wordmark">TEST <b>ARC</b></span>
     <span class="label">LOADING SCORES<span class="line"></span></span>
@@ -73,7 +92,7 @@ window.__loaderDone = new Promise(resolve => {
       cover.classList.add('leaving');
       resolve();
       setTimeout(() => cover.remove(), 650);
-    }, Math.max(0, 740 - (performance.now() - start)));
+    }, Math.max(0, 1250 - (performance.now() - start)));
   }
   const observer = new MutationObserver(() => {
     if (document.querySelector('#app > .panel, #app > .err') ||
