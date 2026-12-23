@@ -22,9 +22,7 @@
 /* Only transforms and opacity move during the intro. */
 #arc-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;
   color:#101013;background:#ffda00;will-change:transform;pointer-events:auto}
-#arc-intro:before{content:"";position:absolute;inset:0;background:
-  linear-gradient(165deg,transparent 0%,#ffda00 42% 58%,transparent),
-  radial-gradient(#1116 1px,transparent 1.5px) 0 0/6px 6px}
+
 #arc-intro .title-card{position:relative;transform:rotate(-5deg);text-align:center;
   font:italic 1000 min(12vw,22vh,132px)/1 "Arial Black",Arial,sans-serif;letter-spacing:-.085em}
 #arc-intro .wordmark{display:block;background:#101013;color:white;padding:.1em .34em .18em .24em;
@@ -36,10 +34,17 @@
 #arc-intro .line{display:block;overflow:hidden;height:4px;margin-top:5px;background:#10101326}
 #arc-intro .line:after{content:"";display:block;width:55%;height:100%;background:#101013;
   animation:arc-run .78s ease-in-out infinite alternate}
-#arc-intro.leaving{pointer-events:none;animation:arc-away .46s cubic-bezier(.7,0,.25,1) forwards}
+#arc-intro{background:transparent}
+
+#arc-intro .door{position:absolute;inset:0;display:grid;place-items:center;background:#ffda00;will-change:transform}
+#arc-intro .door:before{content:"";position:absolute;inset:0;background:linear-gradient(165deg,transparent,#ffda00 42% 58%,transparent),radial-gradient(#1116 1px,transparent 1.5px) 0 0/6px 6px}
+#arc-intro .upper{clip-path:inset(0 0 calc(50% - .5px) 0)}
+#arc-intro .lower{clip-path:inset(50% 0 0 0);--travel:51%}
+#arc-intro.leaving{pointer-events:none}
+#arc-intro.leaving .door{animation:arc-away .58s cubic-bezier(.64,0,.24,1) forwards}
 @keyframes arc-run{to{transform:translate3d(82%,0,0)}}
 @keyframes arc-arrive{from{transform:translate3d(-35%,0,0);opacity:0}}
-@keyframes arc-away{to{transform:translate3d(0,-101%,0)}}
+@keyframes arc-away{to{transform:translate3d(0,var(--travel,-51%),0)}}
 /* Don't run a second full-screen reveal while the cover moves. */
 html.fx-wait .sheet :is(.panel,.masthead){opacity:1}
 html.fx-go .sheet :is(.panel,.masthead,.kick,.row){animation:none}
@@ -84,6 +89,15 @@ window.__loaderDone = new Promise(resolve => {
     resolve();
     return;
   }
+  const title = cover.querySelector('.title-card');
+  for (const [side,strip] of [['upper','.north'],['lower','.south']]) {
+    const door = document.createElement('div');
+    door.className = 'door ' + side;
+    const card = side === 'upper' ? title.cloneNode(true) : title;
+    if (side === 'upper') card.setAttribute('aria-hidden','true');
+    door.append(cover.querySelector(strip),card);
+    cover.append(door);
+  }
   const start = performance.now();
   function ready() {
     observer.disconnect();
@@ -94,7 +108,7 @@ window.__loaderDone = new Promise(resolve => {
       });
       cover.classList.add('leaving');
       resolve();
-      setTimeout(() => cover.remove(), 650);
+      setTimeout(() => cover.remove(), 800);
     }, Math.max(0, 1250 - (performance.now() - start)));
   }
   const observer = new MutationObserver(() => {
