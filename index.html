@@ -37,7 +37,17 @@
 #arc-intro{background:transparent}
 
 #arc-intro .door{position:absolute;inset:0;display:grid;place-items:center;background:#ffda00;will-change:transform}
-#arc-intro .door:before{content:"";position:absolute;inset:0;background:linear-gradient(165deg,transparent,#ffda00 42% 58%,transparent),radial-gradient(#1116 1px,transparent 1.5px) 0 0/6px 6px}
+#arc-intro .door:before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at center,#fff37c 0%,transparent 50%),
+    repeating-conic-gradient(from 6deg,#fff48999 0deg 4deg,transparent 4deg 11deg,#ff990055 11deg 12deg,transparent 12deg 18deg),
+    radial-gradient(ellipse at center,#ffe721 25%,#ffcd00 68%,#ffad00)}
+#arc-intro .screen-tone{position:absolute;inset:0;
+  background:radial-gradient(#5c2600a8 1.3px,transparent 1.6px) 0 0/7px 7px;
+  mask-image:radial-gradient(ellipse at center,transparent 22%,#000 82%)}
+#arc-intro .screen-tone:before{content:"";position:absolute;inset:0;
+  background:repeating-conic-gradient(from 2deg, #241000 0deg .12deg,transparent .15deg 2deg,#241000 2deg 2.28deg,transparent 2.3deg 5.7deg);
+  mask-image:radial-gradient(ellipse at center,transparent 38%,#000 86%)}
 #arc-intro .left-door{clip-path:inset(0 calc(50% - .5px) 0 0)}
 #arc-intro .right-door{clip-path:inset(0 0 0 50%);--travel:51%}
 #arc-intro.leaving{pointer-events:none}
@@ -70,18 +80,11 @@ body:has(#arc-intro) .rtrack{animation-play-state:paused}
   #arc-intro .south{top:calc(50% + 19vw + 24px)}
   @keyframes arc-pan{to{transform:translate3d(-45%,0,0)}}
 }
-#arc-intro .impact{position:absolute;width:106%;height:calc(min(30vw,38vh,340px) + 100px);transform:rotate(-5deg);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201900%20420%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20id%3D%22r%22%20fill%3D%22%23101013%22%20d%3D%22M0%200L90%2019%200%207ZM0%205L247%2057%200%206.5ZM0%2010L404%2092%200%2011.5ZM0%2015L116%2038%200%2016.5ZM0%2020L273%2073%200%2023ZM0%2025L430%20106%200%2026.5ZM0%2030L142%2056%200%2031.5ZM0%2035L299%2088%200%2036.5ZM0%2040L456%20119%200%2043ZM0%2045L168%2073%200%2052ZM0%2050L325%20103%200%2051.5ZM0%2055L482%20131%200%2056.5ZM0%2060L194%2090%200%2063ZM0%2065L351%20117%200%2066.5ZM0%2070L508%20143%200%2071.5ZM0%2075L220%20105%200%2076.5ZM0%2080L377%20130%200%2083ZM0%2085L534%20153%200%2086.5ZM0%2090L246%20120%200%2097ZM0%2095L403%20142%200%2096.5ZM0%20100L115%20113%200%20103ZM0%20105L272%20134%200%20106.5ZM0%20110L429%20154%200%20111.5ZM0%20115L141%20129%200%20116.5ZM0%20120L298%20147%200%20123ZM0%20125L455%20164%200%20126.5ZM0%20130L167%20144%200%20131.5ZM0%20135L324%20160%200%20142ZM0%20140L481%20174%200%20143ZM0%20145L193%20158%200%20146.5ZM0%20150L350%20171%200%20151.5ZM0%20155L507%20183%200%20156.5ZM0%20160L219%20171%200%20163ZM0%20165L376%20182%200%20166.5ZM0%20170L533%20192%200%20171.5ZM0%20175L245%20184%200%20176.5ZM0%20180L402%20192%200%20187ZM0%20185L114%20188%200%20186.5ZM0%20190L271%20196%200%20191.5ZM0%20195L428%20202%200%20196.5ZM0%20200L140%20201%200%20203ZM0%20205L297%20207%200%20206.5ZM0%20210L454%20210%200%20211.5ZM0%20215L166%20214%200%20216.5ZM0%20220L323%20217%200%20223ZM0%20225L480%20218%200%20232ZM0%20230L192%20226%200%20231.5ZM0%20235L349%20226%200%20236.5ZM0%20240L506%20225%200%20243ZM0%20245L218%20237%200%20246.5ZM0%20250L375%20235%200%20251.5ZM0%20255L532%20231%200%20256.5ZM0%20260L244%20248%200%20263ZM0%20265L401%20242%200%20266.5ZM0%20270L113%20263%200%20277ZM0%20275L270%20257%200%20276.5ZM0%20280L427%20250%200%20283ZM0%20285L139%20274%200%20286.5ZM0%20290L296%20266%200%20291.5ZM0%20295L453%20256%200%20296.5ZM0%20300L165%20285%200%20303ZM0%20305L322%20274%200%20306.5ZM0%20310L479%20261%200%20311.5ZM0%20315L191%20295%200%20322ZM0%20320L348%20281%200%20323ZM0%20325L505%20266%200%20326.5ZM0%20330L217%20303%200%20331.5ZM0%20335L374%20287%200%20336.5ZM0%20340L531%20270%200%20343ZM0%20345L243%20312%200%20346.5ZM0%20350L400%20293%200%20351.5ZM0%20355L112%20338%200%20356.5ZM0%20360L269%20319%200%20367ZM0%20365L426%20298%200%20366.5ZM0%20370L138%20347%200%20371.5ZM0%20375L295%20325%200%20376.5ZM0%20380L452%20302%200%20383ZM0%20385L164%20356%200%20386.5ZM0%20390L321%20331%200%20391.5ZM0%20395L478%20305%200%20396.5ZM0%20400L190%20363%200%20403ZM0%20405L347%20336%200%20412ZM0%20410L504%20307%200%20411.5ZM0%20415L216%20370%200%20416.5ZM0%20420L373%20340%200%20423Z%22%2F%3E%3Cuse%20href%3D%22%23r%22%20transform%3D%22rotate(180%20950%20210)%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat}
-#arc-intro .title-card:before{content:"";position:absolute;inset:-6% -19% 15%;background:#ed1639;transform:rotate(-4deg);clip-path:polygon(0 20%,27% 28%,15% 0,47% 21%,68% 4%,63% 20%,100% 8%,84% 42%,98% 59%,80% 65%,89% 96%,61% 80%,41% 100%,38% 81%,2% 90%,17% 59%)}
-#arc-intro .wordmark{position:relative;letter-spacing:-.065em;text-shadow:.025em .025em #ed1639}
-#arc-intro .label{background:white;color:#101013;border:3px solid #101013;padding:.23em 1em .4em;box-shadow:4px 4px #101013;transform:rotate(3deg);margin-top:1.2em;vertical-align:top;font-size:clamp(10px,1.25vw,17px)}
-#arc-intro .line{height:7px;background:#101013;margin-top:3px}
-#arc-intro .line:after{background:repeating-linear-gradient(-55deg,#ffda00 0 7px,#101013 7px 10px)}
-@media(max-aspect-ratio:1/1){#arc-intro .impact{height:calc(38vw + 62px);background-size:112% 100%}}
 </style>
 </head>
 <body>
 <div id="arc-intro" role="status">
-  <div class="impact" aria-hidden="true"></div>
+  <div class="screen-tone" aria-hidden="true"></div>
   <div class="reel north" aria-hidden="true"><div class="frames"><i class="im1"></i><i class="im3"></i><i class="im5"></i><i class="im4"></i><i class="im2"></i><i class="im6"></i></div></div>
   <div class="reel south" aria-hidden="true"><div class="frames"><i class="im4"></i><i class="im6"></i><i class="im2"></i><i class="im1"></i><i class="im3"></i><i class="im5"></i></div></div>
   <div class="title-card">
