@@ -125,6 +125,7 @@ function render(data) {
       <thead><tr><th class="n">#</th><th>Date</th><th>Subject</th><th class="n">MCQ</th><th class="n">Subjective</th><th class="n">Total</th><th class="n">%</th></tr></thead>
       <tbody>${rows}</tbody></table></div></section>`;
 
+  addTools(all,done,tests);
   foot.textContent = data.updated ? "Last updated " + fmtDate(data.updated) + " " + new Date(data.updated).getFullYear() : "";
   // Wait for the loading screen's cut, then count the score up.
   (window.__loaderDone || Promise.resolve()).then(() => countUp(document.getElementById("big"), all.overall * 100));
@@ -166,3 +167,126 @@ fetch("data.json?v=" + Date.now())
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(render)
   .catch(() => { app.innerHTML = '<p class="err">Could not load data.json. If you opened index.html straight from a folder, serve it over http (for example: python -m http.server).</p>'; });
+
+function addTools(all,done,tests) {
+  const css=document.createElement('style');
+  css.textContent=`
+  .mission,.planner{border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:5px 5px var(--ink);padding:13px 15px;font-weight:700}
+  .mission{grid-area:mission;align-self:center;margin:0 6px 5px 0;background:repeating-linear-gradient(115deg,transparent 0 6px,#8881 6px 8px),var(--paper)}
+  .masthead:has(.mission){grid-template-areas:"m t" "m p" "mission mission"}
+  @media(max-width:620px){.masthead:has(.mission){grid-template-areas:"m t" "p p" "mission mission"}}
+  @media(min-width:1150px){.masthead:has(.mission){grid-template-columns:auto 1fr 35%;grid-template-areas:"m t mission" "m p mission"}}
+  .mission header,.planner header,.focusbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .mission strong,.planner strong{background:var(--yellow);color:black;transform:rotate(-2deg);padding:3px 8px;font:400 .85rem var(--display)}
+  .mission button,.planner button,.focusbar select,.focusbar button{font:900 .86rem var(--body);border:2px solid var(--ink);color:var(--ink);background:var(--paper);padding:4px 9px;cursor:pointer}
+  .mission button:hover,.planner button:hover,.focusbar button:hover{background:var(--ink);color:var(--paper)}
+  .mission .target{font:400 clamp(1.2rem,2vw,1.65rem) var(--display);margin:7px 0;display:flex;justify-content:space-between;align-items:center}
+  .mission .target span{color:var(--red);font-size:.85em}
+  .mission .bar{height:12px}
+  .mission output{display:block;margin-top:6px;font-size:.91rem}
+  @media(max-width:370px){.mission{padding:10px}.mission strong{font-size:.72rem}.mission button{padding:4px 6px;font-size:.8rem}}
+  .planner{width:min(420px,90vw);padding:20px;max-height:85dvh}
+  .planner::backdrop{background:#000a}
+  .planner label{display:flex;justify-content:space-between;align-items:center;margin:16px 0;gap:10px}
+  .planner input{width:6em;font:inherit;padding:6px;border:2px solid var(--ink);background:var(--paper);color:inherit}
+  .planner output{display:block;border-block:2px dashed var(--ink);padding:12px 0;margin-bottom:16px}
+  .planner button[type=submit]{background:var(--yellow);color:black;width:100%;font:400 1rem var(--display);padding:10px}
+  .focusbar{margin:6px 0 12px;font-weight:900}
+  .focusbar a{color:inherit}
+  .focusbar output{flex:1 1 180px;font-size:.94rem}
+  .log tr[hidden]{display:none!important}
+  .subj .inspect{font:900 .84rem var(--body);background:transparent;color:var(--ink);border:0;padding:8px 0 2px;text-decoration:underline;cursor:pointer}
+  .subj .inspect:hover{color:var(--red)}
+  `;
+  document.head.append(css);
+  const box=document.createElement('section');
+  box.className='mission';
+  box.innerHTML=`<header><strong>★ NEXT GOAL</strong><button type="button">Edit goal ↗</button></header>
+    <div class="target"></div><div class="bar"><i></i></div><output></output>`;
+  document.querySelector('.masthead').append(box);
+  const modal=document.createElement('dialog');
+  modal.className='planner';
+  modal.setAttribute('aria-label','Score planner');
+  modal.innerHTML=`<form><header><strong>Score planner</strong><button type="button">Cancel</button></header>
+    <label>Overall goal (%) <input name="goal" type="number" required min="1" max="100" step=".01"></label>
+    <label>Next test total <input name="total" type="number" required min="1" max="10000"></label>
+    <label>Predicted marks <input name="marks" type="number" required min="0" step=".01"></label>
+    <output aria-live="polite"></output><button type="submit">Save goal</button></form>`;
+  document.body.append(modal);
+  const form=modal.querySelector('form'), {goal,total,marks}=form.elements;
+  let g=70,m=50;
+  try{
+    const saved=JSON.parse(localStorage.getItem('arc-plan'));
+    if(saved && Number.isFinite(saved.g)&&saved.g>=1&&saved.g<=100&&Number.isInteger(saved.m)&&saved.m>0&&saved.m<=10000){g=saved.g;m=saved.m}
+  }catch{}
+  function need(target,max){
+    const raw=(all.max+max)*target/100-all.got;
+    if(raw>max+1e-8) return 'Best possible: '+max+'/'+max+' → '+pc((all.got+max)/(all.max+max),2)+'% overall. Goal takes more tests.';
+    const required=Math.max(0,Math.ceil(raw*100-1e-7)/100);
+    return 'Next test: '+required+' / '+max+' to '+(all.overall*100>=target?'keep':'reach')+' '+target+'%.';
+  }
+  function paint(){
+    box.querySelector('.target').innerHTML=pc(all.overall,2)+'% <span>→</span> '+g+'%';
+    box.querySelector('i').style.width=Math.min(100,all.overall*10000/g)+'%';
+    box.querySelector('output').textContent=need(g,m);
+  }
+  function preview(){
+    marks.max=total.value;
+    modal.querySelector('output').textContent=form.matches(':valid')?
+      'Projected overall: '+pc((all.got+Number(marks.value))/(all.max+Number(total.value)),2)+'%. '+need(+goal.value,+total.value):
+      'Enter a valid goal and marks within the test total.';
+  }
+  paint();
+  box.querySelector('button').onclick=()=>{
+    goal.value=g;total.value=m;marks.value=Math.round(m*all.overall);
+    modal.showModal();preview();
+  };
+  form.oninput=preview;
+  form.querySelector('button').onclick=()=>modal.close();
+  form.onsubmit=e=>{
+    e.preventDefault();g=+goal.value;m=+total.value;
+    try{localStorage.setItem('arc-plan',JSON.stringify({g,m}))}catch{}
+    paint();modal.close();
+  };
+  const chart=app.querySelector('.trend'),log=app.querySelector('.log');
+  log.id='history';
+  const tools=document.createElement('div');
+  tools.className='focusbar';
+  tools.innerHTML='<select aria-label="Filter chart and log by subject"></select><output></output><a href="#history">Test log ↓</a>';
+  chart.querySelector('.cap').after(tools);
+  const select=tools.querySelector('select');
+  select.add(new Option('All subjects',''));
+  SUBJECTS.forEach(s=>select.add(new Option(s,s)));
+  const reset=document.createElement('div');
+  reset.className='focusbar';
+  reset.innerHTML='<output></output><button type="button">Show all</button>';
+  log.querySelector('.cap').after(reset);
+  const reversed=tests.slice().reverse();
+  function filter(name){
+    select.value=name;
+    const subset=done.filter(t=>!name||t.subject===name);
+    const info=stats(subset);
+    tools.querySelector('output').textContent=info.n?info.n+' completed · '+pc(info.overall,2)+'% overall':'No completed tests';
+    chart.querySelector('svg,.no-chart').outerHTML=info.n?trend(subset,subset.map(t=>score(t).pct)):'<div class="no-chart"></div>';
+    chart.querySelector('.key').style.display=info.n?'':'none';
+    reset.style.display=name?'flex':'none';
+    reset.querySelector('output').textContent=name;
+    let n=subset.length;
+    log.querySelectorAll('tbody tr').forEach((row,i)=>{
+      const t=reversed[i];
+      row.hidden=!!name&&t.subject!==name;
+      if(!row.hidden)row.cells[0].textContent=pendingT(t)?'·':String(n--);
+    });
+    log.querySelector('.scroll').scrollTop=0;
+  }
+  select.onchange=()=>filter(select.value);
+  reset.querySelector('button').onclick=()=>filter('');
+  app.querySelectorAll('.subj').forEach((panel,i)=>{
+    const btn=document.createElement('button');
+    btn.className='inspect';btn.textContent='View trend ↗';
+    btn.setAttribute('aria-label','View '+SUBJECTS[i]+' trend');
+    btn.onclick=()=>{filter(SUBJECTS[i]);chart.scrollIntoView({block:'center'});select.focus({preventScroll:true})};
+    panel.append(btn);
+  });
+  filter('');
+}
